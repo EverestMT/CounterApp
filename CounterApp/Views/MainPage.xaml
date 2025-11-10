@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CounterApp.Views.MainPage"
+             Title="Counter App">
+	<VerticalStackLayout>
+		<Button Text="Dodaj Licznik" Clicked="OnAddCounterClicked" />
+		<Button Text="Zapisz Wszystko" Command="{Binding SaveCommand}" />
+		<CollectionView ItemsSource="{Binding Counters}">
+			<CollectionView.ItemTemplate>
+				<DataTemplate>
+					<VerticalStackLayout Padding="10">
+						<Label Text="{Binding Counter.Name}" FontSize="18" />
+						<Label Text="{Binding Counter.Value}" FontSize="24" />
+						<HorizontalStackLayout>
+							<Button Text="-" Command="{Binding DecrementCommand}" />
+							<Button Text="+" Command="{Binding IncrementCommand}" />
+						</HorizontalStackLayout>
+					</VerticalStackLayout>
+				</DataTemplate>
+			</CollectionView.ItemTemplate>
+		</CollectionView>
+	</VerticalStackLayout>
+</ContentPage>
